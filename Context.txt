@@ -24,7 +24,7 @@ Now, there is a front office laptop that can be used for browsing the web or han
 Cafe information such as finances. The IoT has its own access point and another access point for the Guest Wifi. I decided to put the IoT and Guest Wifi
 on differnet SSID to ensure that guests could not access any of the IoT, just incase. I thought about settings up a Wireless LAN Controller (WLC) and having LAPs
 so IoT and Guest Wifi have SSID, but I learened that a WLC costs way more than two access points.
-
+ 
 All devices have connectivity now. However, since people that come into cafes can have malicious intents, security has to be a thought too. To prevent
 VLAN hopping attacks such as double tagging, I created specific access lists that block users from Front office devices to go to Back office devices
 and from IoT from reaching the front and back office devices.
@@ -32,6 +32,15 @@ and from IoT from reaching the front and back office devices.
 A neat trick I picked up from working on devices as an IT support specialist, I decided to connect the front office laptop to the IP phone, then the 
 IP phone to the switch. By doing this, both IP phone and office laptop have network connectivity, and I am able to utilize one less ethernet port on the
 switch.
+
+Also, the switch is hardened by shutting down ports.
+
+
+
+I did a test of pings from the front office computer to the back office computer to ensure that the access list was enforced, and it sure was. First, when I sent the ping, 
+since the arp table was empty for the front office computer, a ARP request was broadcasted to find the mac-address that corresponds with the ip address of the destination device.
+After that was done, the ICMP packets were sent, but once the Router saw the destination address ICMP packet put against the inbound traffic access-list, the packet was dropped.
+Then, a "ICMP Administratively Prohibited Unreachable" message was sent toward the destination device.
 
 
 (at some point don't forget to add in the mock "Internet" cloud)
