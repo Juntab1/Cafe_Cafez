@@ -13,6 +13,8 @@ My goal was to design a practical network for a single-floor café, similar in s
 
 ## Network Design
 
+![Cafe Cafez Network Topology](Network_Topology.png)
+
 I chose a **Router-on-a-Stick (RoaS)** architecture to separate Layer 2 switching from Layer 3 routing.
 
 To segment traffic between employees, IoT devices, and customers, I created four VLANs:
